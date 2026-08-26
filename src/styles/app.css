@@ -1,0 +1,537 @@
+/* App-level overrides, loaded after the vendored reference stylesheet.
+   Keep cba.css byte-identical to the reference; everything we change lives here. */
+
+/* ---------------------------------------------------------------- sidebar brand */
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  /* Logo to attribution; the heading sets its own larger gap below. */
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* The reference logo slot allows up to 200px. Sized well down so the sidebar
+   heading leads the lockup and the logo reads as provenance rather than the
+   headline. object-position: left center in cba.css keeps it flush left. */
+._logo_b2pr4_1 {
+  max-width: 108px;
+}
+
+/* Baseline alignment: the Julius wordmark sits on the bottom edge of its artwork
+   with no descender, so its baseline matches the label's. */
+.brandTagline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* Only the label is dimmed — the Julius mark stays full white. */
+.brandTaglineText {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  font-weight: 500;
+  /* Positive tracking: at this size tight monospace caps close up and stop reading. */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--julius-white);
+  opacity: 0.5;
+}
+
+/* The artwork's tallest letters run edge to edge, so its rendered height is the
+   cap height — it reads larger than the label at the same nominal size. */
+.brandTaglineLogo {
+  display: block;
+  height: 9px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Sidebar heading. Sits below the attribution with a clear break, so the logo
+   lockup reads as one unit and the wayfinding text as another. */
+.brandHeading {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+  font-family: var(--julius-font-family-heading);
+  font-size: 20px;
+  font-weight: var(--julius-font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: -0.028em;
+}
+
+.brandHeadingName {
+  color: var(--julius-white);
+}
+
+.brandHeadingRegion {
+  color: var(--julius-mint-200);
+}
+
+/* The drawer header centres its close button against the brand block. Now that
+   the block is three lines tall, centring leaves the button floating mid-lockup —
+   align it to the logo instead. */
+.Sidebar-module_drawerHeader_VMDGc {
+  align-items: flex-start;
+}
+
+/* --------------------------------------------------------------- sidebar nav */
+
+/* The reference gives top-level items 42px at medium weight and nested items a
+   shorter 32px row, so the two levels sit on different rhythms. Levelled to one
+   height and one lighter default weight. Both selectors are listed because the
+   reference's nested rules are descendant-scoped and would otherwise outrank a
+   single-class override. */
+.Sidebar-module_navItem_AlCl6,
+.Sidebar-module_navGroupChildren_7FwTl .Sidebar-module_navItem_AlCl6 {
+  height: 40px;
+  font-weight: var(--julius-font-weight-regular);
+}
+
+/* The current page still reads as current. */
+.Sidebar-module_navItemSelected_gHLd1,
+.Sidebar-module_navGroupChildren_7FwTl .Sidebar-module_navItemSelected_gHLd1 {
+  font-weight: var(--julius-font-weight-medium);
+}
+
+/* ------------------------------------------------------------------ page shell */
+
+/* The reference caps page content at 1040px. Inside this layout that left roughly
+   110px of dead auto-margin on each side while the top gap stayed at 32px, which
+   is why the top read as cramped even though the numbers matched. */
+.pageBody,
+._inner_4us5n_10 {
+  max-width: 1360px;
+}
+
+/* The reference draws the page header as a sticky white strip with a divider.
+   Without the divider a sticky header has nothing separating it from rows sliding
+   underneath, so it becomes a normal page header: static, no border, and the same
+   surface as the page. The gap to the content below now comes from padding alone. */
+._band_4us5n_1 {
+  position: static;
+  background: var(--julius-neutral-surface-subtle);
+  border-bottom: none;
+}
+
+/* The reference sets a 4px gap under the title, which is tight now that the title
+   is 20px. Shared by both pages via PageHeader. */
+._subtitle_4us5n_62 {
+  margin-top: 8px;
+}
+
+/* Tracking. Inter opens up as it scales, so the tightening increases with size:
+   a shared body value here, more on the headings below. Explicitly-tracked small
+   labels (the 12px table headers at +0.02em, the 8px mono attribution at +0.12em)
+   set their own and are deliberately left alone — tightening type that small
+   costs legibility. */
+.pageBody,
+._band_4us5n_1,
+.Sidebar-module_navItem_AlCl6 {
+  letter-spacing: -0.008em;
+}
+
+@media (min-width: 769px) {
+  ._title_4us5n_54 {
+    font-size: 20px;
+    font-weight: var(--julius-font-weight-semibold);
+    letter-spacing: -0.028em;
+  }
+
+  ._subtitle_4us5n_62 {
+    font-size: 15px;
+    letter-spacing: -0.011em;
+  }
+}
+
+/* Vertical rhythm for a title + subtitle + toolbar + table page. The header owns
+   the space above the title; the body owns the gap down to the filters, and
+   _page_'s own 24px gap spaces filters, table and footnote. Gutters step at 1200px
+   so mid-size screens are not crowded by desktop-sized padding. */
+@media (min-width: 769px) {
+  ._inner_4us5n_10 {
+    padding: 46px 40px 0;
+  }
+
+  .pageBody {
+    padding: 34px 40px 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  ._inner_4us5n_10 {
+    padding: 56px 64px 0;
+  }
+
+  .pageBody {
+    padding: 40px 64px 60px;
+  }
+}
+
+/* _page_ spaces its children with a uniform 24px gap. Two of the three gaps want
+   to be tighter than that: the toolbar belongs to the table it controls, and the
+   footnote annotates the table rather than standing on its own. Negative margins
+   are the only way to vary a single flex gap. */
+._page_6j5uc_1 > ._filters_6j5uc_200 {
+  margin-bottom: -8px;
+}
+
+
+/* Employers stacks two toolbar rows; the search row belongs with the pills below it. */
+._page_6j5uc_1 > ._toolbar_1pgwl_8 {
+  margin-bottom: -8px;
+}
+
+/* ------------------------------------------------------------------- employers */
+
+/* The reference's employer groups top out at two rows, so it has no disclosure
+   control. This is ours: a quiet text button matching the empRow padding so it
+   lines up with the employer names above it. */
+.showMore {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 10px 20px 14px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: -0.008em;
+  color: var(--julius-brand-text-default);
+  cursor: pointer;
+}
+
+.showMoreIcon {
+  transition: transform 0.15s ease;
+}
+
+.showMoreIconUp {
+  transform: rotate(180deg);
+}
+
+/* The employers table is a CSS grid from a different module than the Quality Jobs
+   <table>, so its header ships a different dark (slate-1000 vs slate-800) and a
+   larger, brighter label. Matched to the other table so the two pages read as one
+   product. Padding matches Table-module_th exactly. */
+._occHeader_1pgwl_257 {
+  background: var(--julius-slate-800);
+  border-top: none;
+}
+
+._occHeader_1pgwl_257 span {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: var(--julius-font-weight-semibold);
+  color: var(--julius-slate-400);
+  letter-spacing: 0.02em;
+}
+
+/* The employers grid inherits the 16px page font where the Quality Jobs <table>
+   sets 14px on every cell, so its body text ran two steps large. Brought onto the
+   same scale. The occupation keeps its heavier weight — unlike a Quality Jobs row
+   cell it is a group heading spanning several employer rows, and flattening it to
+   body weight would lose the grouping. */
+._occLink_1pgwl_285 {
+  font-size: 14px;
+  letter-spacing: -0.008em;
+}
+
+._empRowName_1pgwl_319,
+._barCount_1pgwl_336 {
+  font-size: 14px;
+}
+
+/* Matches the Quality Jobs postings figure: same size, weight and colour. */
+._barCount_1pgwl_336 {
+  font-weight: var(--julius-font-weight-semibold);
+  color: var(--julius-neutral-text-body);
+}
+
+/* Sort control, matching Table-module_sortButton. */
+.occSort {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--julius-spacing-4);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ filter bar */
+
+/* The comp treats filters as inline-label pills that hug their content, rather
+   than the reference's fixed-width fields with labels stacked above.
+
+   `.filterBar` is our own class, added alongside whichever vendored layout class a
+   page uses for its filter or toolbar row. Scoping to it rather than to one page's
+   CSS Module hash means every page picks these up without duplicating rules. */
+.filterBar {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Quality Jobs only: its search shares a row with four pills, so it is capped.
+   The Employers toolbar has just the search and the view toggle, and the reference's
+   flex: 1 there is already right. */
+._filters_6j5uc_200 ._search_6j5uc_206 {
+  flex: 0 1 360px;
+  min-width: 220px;
+}
+
+.filterBar ._filterCol_6j5uc_211,
+.filterBar .Dropdown-module_dropdownRoot_enkiK {
+  width: auto;
+}
+
+/* One height for every control in a toolbar row. Left to their own padding the
+   pills and search land on 37.5px while the segmented toggle lands on 34px, which
+   reads as a misalignment. box-sizing is border-box globally, so the existing
+   padding still applies inside this height. */
+.filterBar .Dropdown-module_trigger_4bo26,
+.filterBar .InputField-module_inputContainer_Lr4IF,
+.filterBar ._toggle_1pgwl_19 {
+  height: 38px;
+}
+
+.filterBar .Dropdown-module_trigger_4bo26,
+.filterBar .InputField-module_inputContainer_Lr4IF {
+  padding: 8px 15px;
+  border-radius: 9px;
+}
+
+/* Buttons and inputs do not inherit letter-spacing, so the body tracking has to be
+   restated here or the controls sit at the UA default while everything around them
+   is tightened. */
+.filterBar .Dropdown-module_trigger_4bo26 {
+  width: auto;
+  justify-content: flex-start;
+  gap: 5px;
+  font-size: 13px;
+  letter-spacing: -0.008em;
+}
+
+.filterBar .InputField-module_input_SFPQQ {
+  font-size: 13px;
+  letter-spacing: -0.008em;
+}
+
+/* The comp shows no chevron on the pills. Deleting this rule restores it — worth
+   doing if the pills ever stop reading as interactive. */
+.filterBar .Dropdown-module_chevron_Nqb2i {
+  display: none;
+}
+
+/* Employers view toggle. The reference marks the active segment with a pale tint
+   that barely separates from the white track, so the selected view was ambiguous.
+   Filled with the brand blue instead — the same accent already used by the bars and
+   the disclosure links — which is unmistakable at a glance and still on-palette. */
+.filterBar ._toggle_1pgwl_19 {
+  padding: 3px;
+  gap: 2px;
+  border-radius: 9px;
+}
+
+.filterBar ._toggleOff_1pgwl_30 {
+  height: 100%;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: var(--julius-font-weight-medium);
+  letter-spacing: -0.008em;
+  color: var(--julius-neutral-text-subtitle);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.filterBar ._toggleOff_1pgwl_30:hover:not(._toggleOn_1pgwl_29) {
+  color: var(--julius-neutral-text-title);
+  background: var(--julius-neutral-surface-subtle);
+}
+
+.filterBar ._toggleOn_1pgwl_29 {
+  background: var(--julius-brand-text-default);
+  color: var(--julius-white);
+}
+
+/* The search shares the row with the toggle rather than filling it — capped to the
+   same width as the Quality Jobs search so the two pages line up. */
+._toolbar_1pgwl_8 ._search_1pgwl_14 {
+  flex: 0 1 360px;
+  min-width: 220px;
+}
+
+.filterChipLabel {
+  color: var(--julius-neutral-text-subtitle);
+  font-weight: var(--julius-font-weight-regular);
+}
+
+.filterChipValue {
+  font-weight: var(--julius-font-weight-semibold);
+  color: var(--julius-neutral-text-title);
+}
+
+/* ----------------------------------------------------------------------- table */
+
+/* Every one of these is font-weight 500 in the reference. That was invisible while
+   Inter was unloaded — the system fallback collapsed 500 to 400 — so the design's
+   medium weights only became visible once the font was self-hosted, and at this
+   density they read as heavy. Dropped to regular, leaving weight to do work only
+   in the header and the postings figure. */
+._occLink_6j5uc_225,
+._stackMain_6j5uc_251,
+._growth_6j5uc_236 {
+  font-weight: var(--julius-font-weight-regular);
+}
+
+/* Postings is the sort column, so it keeps emphasis — semibold rather than the
+   browser's default bold for <strong>. */
+.Table-module_td_vrkEP strong {
+  font-weight: var(--julius-font-weight-semibold);
+}
+
+/* The reference table root uses overflow:hidden to clip its rounded corners, which
+   also clips the rightmost columns once the table is wider than its container —
+   below roughly 1150px, "Time to entry" was unreachable. Switching the horizontal
+   axis to auto makes those columns scrollable; the corner radius still clips. */
+.Table-module_tableRoot_ILQP- {
+  overflow-x: auto;
+}
+
+/* ------------------------------------------------------------------ redaction */
+
+/* Presentation mode. Blur is sized in em so it scales with the text it covers —
+   a fixed pixel radius that hides 14px table figures leaves the 28px card totals
+   still readable. Selection and pointer events are off so a blurred value cannot
+   be highlighted and read back.
+
+   Visual only: the values stay in the DOM and the accessibility tree. */
+.redacted {
+  filter: blur(0.32em);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------- icons */
+
+/* Lucide ships a 2px stroke, which is heavy next to regular-weight text. */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+/* --------------------------------------------------------------- job detail */
+
+/* The comp ships a placeholder rather than a photograph — a cool gradient with a
+   caption naming the shot that belongs there. Set `photo` in jobs.js to replace it. */
+.heroPlaceholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  background: linear-gradient(150deg, #cfe0ee 0%, #8fb6cf 55%, #5b93b5 100%);
+  color: #f3f8fb;
+  font-size: 12px;
+  letter-spacing: -0.008em;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.qualityRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+/* Career map miniature. Sizing lives in the SVG viewBox; this only frames it. */
+.mapThumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  margin: 12px 0;
+  border: 1px solid var(--julius-neutral-border-default);
+  border-radius: var(--julius-radius-lg);
+  background: var(--julius-white);
+  box-sizing: border-box;
+}
+
+/* Employer rows here mirror the Employers page: name, proportional bar, count. */
+.jobEmployers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.jobEmployerRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 160px 40px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.jobEmployerBar {
+  height: 8px;
+  border-radius: var(--julius-radius-full);
+  background: var(--julius-slate-200);
+  overflow: hidden;
+}
+
+.jobEmployerFill {
+  height: 100%;
+  border-radius: var(--julius-radius-full);
+  background: var(--julius-brand-text-default);
+}
+
+.jobEmployerCount {
+  text-align: right;
+  font-weight: var(--julius-font-weight-semibold);
+  color: var(--julius-neutral-text-body);
+}
+
+/* The reference's body paragraphs sit in single-paragraph cards, so they carry no
+   bottom margin. Multi-paragraph copy needs the gap. */
+._body_9tzgw_377 + ._body_9tzgw_377 {
+  margin-top: 14px;
+}
+
+/* Skill and alias chips. The reference's only chip in this module is the blue
+   outlined union-local pill, which is the wrong weight for a list of tags. */
+/* These chips sit on two different surfaces: white cards in the main column and
+   slate-200 rail cards. A slate-200 fill alone is invisible on the rail, since the
+   card is exactly that colour — the border is what makes them read on both. */
+.jobChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--julius-slate-300);
+  border-radius: 6px;
+  background: var(--julius-slate-200);
+  color: var(--julius-neutral-text-body);
+  font-size: 13px;
+  letter-spacing: -0.008em;
+}
+
+/* The hero slot is narrower than the photo, and object-fit: cover crops the sides.
+   The operator stands in the left quarter of the frame, so the crop is biased left
+   to keep her — not just the machinery — in shot. */
+._heroPhoto_9tzgw_241 {
+  object-position: 28% 50%;
+}
